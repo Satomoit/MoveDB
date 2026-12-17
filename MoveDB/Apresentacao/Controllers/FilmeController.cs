@@ -10,9 +10,9 @@ namespace MoveDB.Apresentacao.Controllers
     public class FilmeController: ControllerBase
     {
         private FilmeService service;
-        public FilmeController() 
+        public FilmeController(FilmeService service)
         {
-            this.service = new FilmeService();
+            this.service = service;
         }
         //verbos http
         /*
@@ -22,6 +22,12 @@ namespace MoveDB.Apresentacao.Controllers
          - delete = responsavel por deletar informações
         */
 
+        [HttpGet]
+        public IActionResult getTodos()
+        {
+            return Ok(service.GetTodosFilmes());
+        }
+
         [HttpGet("{nome}")]
         public IActionResult get(string nome){
             var resultado = service.GetFilme(nome);
@@ -29,7 +35,7 @@ namespace MoveDB.Apresentacao.Controllers
             {
                 return NotFound();
             }
-            return Ok();
+            return Ok(resultado);
         }
 
         [HttpPost]

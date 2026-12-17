@@ -6,9 +6,9 @@ namespace MoveDB.Aplicacao
     public class FilmeService
     {
         private FilmeRepositorio FilmeRepositorio { get; set; }
-        public FilmeService() 
+        public FilmeService(FilmeRepositorio filmeRepositorio)
         {
-            FilmeRepositorio = new FilmeRepositorio();
+            FilmeRepositorio = filmeRepositorio;
         }
         public List<Filme> GetFilme(string nome)
         {

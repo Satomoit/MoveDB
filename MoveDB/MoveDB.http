@@ -1,6 +1,22 @@
 @MoveDB_HostAddress = http://localhost:5002
 
-GET {{MoveDB_HostAddress}}/weatherforecast/
+### Cadastrar um filme
+POST {{MoveDB_HostAddress}}/filme
+Content-Type: application/json
+
+{
+  "nome": "A Viagem de Chihiro",
+  "genero": "Animação",
+  "sinopse": "Uma menina entra em um mundo de espíritos.",
+  "dataDeLancamento": "2001-07-20T00:00:00",
+  "diretor": { "nome": "Hayao Miyazaki", "dataDeNascimento": "1941-01-05T00:00:00", "nacionalidade": "Japonesa", "genero": "Masculino" },
+  "elenco": []
+}
+
+### Listar todos os filmes
+GET {{MoveDB_HostAddress}}/filme
 Accept: application/json
 
-###
+### Buscar por nome
+GET {{MoveDB_HostAddress}}/filme/A Viagem de Chihiro
+Accept: application/json

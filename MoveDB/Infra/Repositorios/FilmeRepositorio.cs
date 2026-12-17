@@ -41,8 +41,6 @@ namespace MoveDB.Infra.Repositorios
                 filmeAntigo.Sinopse = filme.Sinopse;
                 filmeAntigo.Genero = filme.Genero;
                 filmeAntigo.Elenco = filme.Elenco;
-
-                filmes.Add(filmeAntigo);
             }
         }
         public void DeletarDado(Filme filme)
